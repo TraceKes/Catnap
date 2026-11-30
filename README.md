@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="doc/assets/Catnap_logo.png" alt="Catnap Logo" width="320" />
+<img src="docs/assets/Catnap_logo.png" alt="Catnap Logo" width="320" />
 
 **A 2D roguelite dungeon-crawler about a foster cat battling dream-world enemies to find their furr-ever home.**
 
@@ -21,7 +21,7 @@
 Traditional roguelite/dungeon-crawlers often deter younger and casual players with grim, punishing themes and daunting stat screens, while cozier titles frequently strip away mechanical depth that traditional fans adore. **Catnap** bridges that gap by pairing a lighter themed feline premise with responsive action combat and a deep, data-driven item synergy engine.
 
 <p align="center">
-  <img src="doc/assets/CatnapMCConcept.png" alt="Catnap Main Character Concept Art" width="250" />
+  <img src="docs/assets/CatnapMCConcept.png" alt="Catnap Main Character Concept Art" width="250" />
 </p>
 
 - **Dual-Phase Roguelite Loop:** Clear dream-world dungeon branches to collect items and alter your abilities, then wake up to defend your foster home from enemy waves.
@@ -34,7 +34,7 @@ Traditional roguelite/dungeon-crawlers often deter younger and casual players wi
 ## Engineering & Architecture
 
 <p align="center">
-  <img src="doc/assets/SysArchitecture.png" alt="Catnap System Architecture Diagram" width="750" />
+  <img src="docs/assets/SysArchitecture.png" alt="Catnap System Architecture Diagram" width="750" />
 </p>
 
 - **Event-Driven 3-Layer Architecture:** Simulation logic, UI overlays (`PlayerHud.tscn`, `InventoryUI.tscn`), and scene management communicate through `EventBus.gd`, preventing tight coupling and keeping patches isolated.
