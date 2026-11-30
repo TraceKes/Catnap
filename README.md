@@ -20,7 +20,9 @@
 
 Traditional roguelite/dungeon-crawlers often deter younger and casual players with grim, punishing themes and daunting stat screens, while cozier titles frequently strip away mechanical depth that traditional fans adore. **Catnap** bridges that gap by pairing a lighter themed feline premise with responsive action combat and a deep, data-driven item synergy engine.
 
-<img src="doc/assets/CatnapMCConcept.png" alt="Catnap Protagonist Concept Art" width="220" />
+<p align="center">
+  <img src="doc/assets/CatnapMCConcept.png" alt="Catnap Main Character Concept Art" width="420" />
+</p>
 
 - **Dual-Phase Roguelite Loop:** Clear dream-world dungeon branches to collect items and alter your abilities, then wake up to defend your foster home from enemy waves.
 - **Distinct Feline Combat Kit:** Normalized 8-way movement paired with **Swipe**, **Hairball**, **Grooming** (accelerate Hairball charge and trigger grooming modifiers), **Pounce**, and passive **Purr Traits**.
@@ -31,7 +33,9 @@ Traditional roguelite/dungeon-crawlers often deter younger and casual players wi
 
 ## Engineering & Architecture
 
-<img src="doc/assets/SysArchitecture.png" alt="System Architecture Diagram" width="320" />
+<p align="center">
+  <img src="doc/assets/SysArchitecture" alt="Catnap System Architecture Diagram" width="750" />
+</p>
 
 - **Event-Driven 3-Layer Architecture:** Simulation logic, UI overlays (`PlayerHud.tscn`, `InventoryUI.tscn`), and scene management communicate through `EventBus.gd`, preventing tight coupling and keeping patches isolated.
 - **Data-Driven JSON Pipeline:** All items, enemies, traits, and abilities are externalized into read-only JSON schemas (`items.json`, `enemies.json`, `traits.json`, `abilities.json`) parsed by `DataManager.gd` into $O(1)$ RAM dictionaries at launch.
