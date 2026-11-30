@@ -34,7 +34,7 @@ Traditional roguelite/dungeon-crawlers often deter younger and casual players wi
 ## Engineering & Architecture
 
 <p align="center">
-  <img src="doc/assets/SysArchitecture" alt="Catnap System Architecture Diagram" width="750" />
+  <img src="doc/assets/SysArchitecture.png" alt="Catnap System Architecture Diagram" width="750" />
 </p>
 
 - **Event-Driven 3-Layer Architecture:** Simulation logic, UI overlays (`PlayerHud.tscn`, `InventoryUI.tscn`), and scene management communicate through `EventBus.gd`, preventing tight coupling and keeping patches isolated.
