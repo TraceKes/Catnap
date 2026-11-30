@@ -21,7 +21,7 @@
 Traditional roguelite/dungeon-crawlers often deter younger and casual players with grim, punishing themes and daunting stat screens, while cozier titles frequently strip away mechanical depth that traditional fans adore. **Catnap** bridges that gap by pairing a lighter themed feline premise with responsive action combat and a deep, data-driven item synergy engine.
 
 <p align="center">
-  <img src="doc/assets/CatnapMCConcept.png" alt="Catnap Main Character Concept Art" width="420" />
+  <img src="doc/assets/CatnapMCConcept.png" alt="Catnap Main Character Concept Art" width="250" />
 </p>
 
 - **Dual-Phase Roguelite Loop:** Clear dream-world dungeon branches to collect items and alter your abilities, then wake up to defend your foster home from enemy waves.
