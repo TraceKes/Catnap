@@ -2,8 +2,6 @@
 
 <img src="doc/assets/Catnap_logo.png" alt="Catnap Logo" width="320" />
 
-# Catnap
-
 **A 2D roguelite dungeon-crawler about a foster cat battling dream-world enemies to find their furr-ever home.**
 
 ![Engine: Godot 4](https://img.shields.io/badge/Engine-Godot%204-478CBF?logo=godotengine&logoColor=white)
