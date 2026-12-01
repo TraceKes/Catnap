@@ -18,10 +18,10 @@
 
 ## What is Catnap?
 
-Traditional roguelite/dungeon-crawlers often deter younger and casual players with grim, punishing themes and daunting stat screens, while cozier titles frequently strip away mechanical depth that traditional fans adore. **Catnap** bridges that gap by pairing a lighter themed feline premise with responsive action combat and a deep, data-driven item synergy engine.
+Traditional roguelite/dungeon-crawlers often deter younger and casual players with grim, punishing themes and daunting stat screens, while cozier titles frequently strip away mechanical depth that traditional fans adore. **Catnap** bridges that gap by pairing a lighter themed feline premise with responsive action combat and a data-driven item synergy engine.
 
 <p align="center">
-  <img src="docs/assets/CatnapMCConcept.png" alt="Catnap Main Character Concept Art" width="250" />
+  <img src="docs/assets/CatnapMCConcept.png" alt="Catnap Main Character Concept Art" width="220" />
 </p>
 
 - **Dual-Phase Roguelite Loop:** Clear dream-world dungeon branches to collect items and alter your abilities, then wake up to defend your foster home from enemy waves.
@@ -29,6 +29,40 @@ Traditional roguelite/dungeon-crawlers often deter younger and casual players wi
 - **5-Slot Sequential Item Stacking:** Pick up, inspect, and swap items in a pauseable `TAB` inventory with plain-English tooltips and live post-modifier stats.
 - **Family-Safe:** Offline single-player with zero microtransactions, zero unmoderated chat, and zero personal data collection.
 
+## Gameplay Systems
+
+### Combat Kit
+
+| Ability | Input | Mechanics |
+| :--- | :---: | :--- |
+| **Swipe** | `LMB` | Quick, frontal melee attack. |
+| **Hairball** | `RMB` | Ranged projectile, tied to a slowly charging resource meter. |
+| **Grooming** | `Shift` *(Hold)* | Channeling ability that accelerates Hairball's charge rate and triggers equipped grooming-modifier items. |
+| **Pounce** | `E` | Targeted leap toward the cursor that deals splash damage and knockback on landing. |
+
+All abilities can be affected by equipped items to strengthen their stats or change how they're used.
+
+### Purr Traits *(Starting Passives)*
+
+At the start of each run, players choose a **Purr Trait** that rewards a distinct playstyle. Meeting the trait's combat condition activates the passive **Purr** state, applying baseline stat modifiers through `StatResolver.gd`:
+
+| Example Trait | Purr Trigger | Purr Effect |
+| :--- | :--- | :--- |
+| **Frisky**<br>*(Mobility)* | **Purr** while `> 3` enemies are nearby. | `+20%` movement speed and `+15%` Swipe attack speed while **purring**. |
+| **Scrappy**<br>*(Resilience)* | **Purr** while below `50%` max HP. | `+25%` Swipe & Pounce damage and `+15%` damage reduction. |
+| **Plotting**<br>*(Setup)* | Purr while **Grooming** (`Shift`). | Purring for `1.5 s` empowers **Hairball**, dealing `+35%` bonus damage. |
+
+### Example Items & Synergy Stacking
+
+Players carry up to **5 items** at once (inspectable anytime via the pauseable `TAB` inventory). `StatResolver.gd` resolves modifiers so that combinations compound into distinct builds:
+
+- **Catnip Sprig** *(Grooming Modifier):* While Grooming, pulses a small knockback ring around the cat and boosts Hairball charge speed by `+25%`.
+- **Sardine Oil** *(Hairball Modifier):* Increases Hairball projectile size and damage by `+30%`.
+- **Scratching Post Shard** *(Swipe Modifier):* Widens the Swipe arc and adds `+15%` melee damage per hit.
+- **Tin Foil Ball** *(Mobility Modifier):* Grants a brief burst of movement speed after landing an ability.
+
+> **Example Synergy:** Equipping **Catnip Sprig** + **Sardine Oil** + **Plotting** turns Grooming from a vulnerable downtime channel into a defensive tool that empowers sniping with rapidly charging, oversized Hairballs.
+> 
 ---
 
 ## Engineering & Architecture
@@ -37,8 +71,8 @@ Traditional roguelite/dungeon-crawlers often deter younger and casual players wi
   <img src="docs/assets/SysArchitecture.png" alt="Catnap System Architecture Diagram" width="750" />
 </p>
 
-- **Event-Driven 3-Layer Architecture:** Simulation logic, UI overlays (`PlayerHud.tscn`, `InventoryUI.tscn`), and scene management communicate through `EventBus.gd`, preventing tight coupling and keeping patches isolated.
-- **Data-Driven JSON Pipeline:** All items, enemies, traits, and abilities are externalized into read-only JSON schemas (`items.json`, `enemies.json`, `traits.json`, `abilities.json`) parsed by `DataManager.gd` into $O(1)$ RAM dictionaries at launch.
+- **Event-Driven 3-Layer Architecture:** Simulation logic, UI overlays (`PlayerHud.tscn`, `InventoryUI.tscn`), and scene management communicate through `EventBus.gd`, preventing tight coupling.
+- **Data-Driven JSON Pipeline:** All items, enemies, traits, and abilities are externalized into read-only JSON schemas (`items.json`, `enemies.json`, `traits.json`, `abilities.json`) parsed by `DataManager.gd` into O(1) RAM dictionaries at launch.
 - **Sequential Modifier Engine:** `StatResolver.gd` resolves float-precision item multipliers sequentially without overwriting prior effects.
 - **3-File Local Save Isolation:** Run state (`active_run.json`), meta-progression (`meta_save.json`), and user preferences (`settings.cfg`) are stored separately in `user://` with optional Steam Cloud sync—ensuring permadeath resets never corrupt long-term unlocks or settings.
 
@@ -84,3 +118,5 @@ Developed for **Senior Design Project 1 & 2** (Advisor: **Cody Farlow**, Wichita
 
 - **Engine:** Built with the MIT-licensed [Godot Engine](https://godotengine.org/license/).
 - **Assets:** Uses original contributor artwork and pre-vetted CC0 assets (full attribution maintained in-game and in the repository credits).
+
+Thank you to Team Trains for valuable feedback :)
