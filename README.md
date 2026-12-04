@@ -10,7 +10,7 @@
 ![Status: Blueprint Complete](https://img.shields.io/badge/Status-Spring%202027%20Implementation-E56B1F)
 
 *Computer Science Senior Capstone — Wichita State University (School of Computing)*  
-[View Semester 2 Task Board](https://github.com/TraceKes/Catnap/projects) · [Browse Backlog Issues](https://github.com/TraceKes/Catnap/issues)
+[View Semester 2 Task Board](https://github.com/TraceKes/Catnap/projects)
 
 </div>
 
